@@ -56,6 +56,9 @@ export default function HomePage() {
                 <strong className="text-foreground">{stats.modules}</strong> modules
               </span>
               <span>
+                <strong className="text-foreground">{stats.sections}</strong> submodules
+              </span>
+              <span>
                 <strong className="text-foreground">{stats.lessons}</strong> lessons
               </span>
               <span>
@@ -122,7 +125,7 @@ export default function HomePage() {
             <div>
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Curriculum</h2>
               <p className="mt-2 text-foreground-muted">
-                Twelve modules from foundations to pro systems.
+                Twelve modules with guided submodules — from foundations to pro systems.
               </p>
             </div>
             <Link href="/course" className="text-sm font-semibold text-accent hover:text-accent-hover">
@@ -154,7 +157,7 @@ export default function HomePage() {
                     </div>
                     <p className="mt-1 text-sm text-foreground-muted line-clamp-2">{m.description}</p>
                     <p className="mt-2 text-xs text-foreground-muted">
-                      {m.lessons.length} lessons ·{" "}
+                      {m.sections.length} submodules · {m.lessons.length} lessons ·{" "}
                       {formatDuration(m.lessons.reduce((a, l) => a + l.duration, 0))}
                     </p>
                   </div>

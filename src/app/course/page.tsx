@@ -6,7 +6,7 @@ import { CourseClientExtras } from "./course-client";
 
 export const metadata = {
   title: "Course",
-  description: "Full Rust to quant finance curriculum with interactive lessons.",
+  description: "Full Rust to quant finance curriculum with interactive lessons and submodules.",
 };
 
 export default function CoursePage() {
@@ -17,8 +17,9 @@ export default function CoursePage() {
       <div className="mb-8 max-w-2xl">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Course overview</h1>
         <p className="mt-3 text-foreground-muted">
-          {stats.modules} modules · {stats.lessons} lessons · ~{stats.hours} hours. Work top to bottom
-          for the designed path, or jump to quant modules if you already know Rust.
+          {stats.modules} modules · {stats.sections} submodules · {stats.lessons} lessons · ~
+          {stats.hours} hours. Work top to bottom for the designed path, or jump to quant modules if
+          you already know Rust.
         </p>
         <div className="mt-6 max-w-md">
           <CourseProgress />
@@ -49,7 +50,7 @@ export default function CoursePage() {
                 </div>
                 <p className="mt-1 text-sm text-foreground-muted">{m.description}</p>
                 <p className="mt-2 text-xs text-foreground-muted">
-                  {m.lessons.length} lessons ·{" "}
+                  {m.sections.length} submodules · {m.lessons.length} lessons ·{" "}
                   {formatDuration(m.lessons.reduce((a, l) => a + l.duration, 0))}
                 </p>
               </div>
@@ -60,27 +61,41 @@ export default function CoursePage() {
                 Module page →
               </Link>
             </div>
-            <ol className="divide-y divide-border">
-              {m.lessons.map((lesson, i) => (
-                <li key={lesson.id}>
-                  <Link
-                    href={`/course/${m.slug}/${lesson.slug}`}
-                    className="flex items-center gap-4 px-5 py-3.5 transition hover:bg-background-muted/50 sm:px-6"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-background-muted font-mono text-xs text-foreground-muted">
-                      {i + 1}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-medium tracking-tight">{lesson.title}</p>
-                      <p className="truncate text-sm text-foreground-muted">{lesson.summary}</p>
-                    </div>
-                    <span className="shrink-0 text-xs text-foreground-muted">
-                      {lesson.duration} min
-                    </span>
-                  </Link>
-                </li>
+
+            <div className="divide-y divide-border">
+              {m.sections.map((section, sIdx) => (
+                <div key={section.id} className="px-5 py-4 sm:px-6">
+                  <div className="mb-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+                      Submodule {m.number}.{sIdx + 1}
+                    </p>
+                    <h3 className="font-semibold tracking-tight">{section.title}</h3>
+                    <p className="text-sm text-foreground-muted">{section.description}</p>
+                  </div>
+                  <ol className="space-y-1">
+                    {section.lessons.map((lesson, i) => (
+                      <li key={lesson.id}>
+                        <Link
+                          href={`/course/${m.slug}/${lesson.slug}`}
+                          className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition hover:bg-background-muted/60"
+                        >
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-background-muted font-mono text-[11px] text-foreground-muted">
+                            {i + 1}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium tracking-tight">{lesson.title}</p>
+                            <p className="truncate text-xs text-foreground-muted">{lesson.summary}</p>
+                          </div>
+                          <span className="shrink-0 text-xs text-foreground-muted">
+                            {lesson.duration} min
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               ))}
-            </ol>
+            </div>
           </section>
         ))}
       </div>

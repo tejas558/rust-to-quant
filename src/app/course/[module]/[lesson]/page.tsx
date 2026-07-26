@@ -33,7 +33,7 @@ export default async function LessonPage({ params }: Props) {
   const data = getLesson(ms, ls);
   if (!data) notFound();
 
-  const { module: mod, lesson, index } = data;
+  const { module: mod, lesson, index, section } = data;
   const adj = getAdjacentLessons(ms, ls);
 
   return (
@@ -54,6 +54,11 @@ export default async function LessonPage({ params }: Props) {
             <span className="rounded-full bg-accent-soft px-2 py-0.5 font-medium text-accent">
               Module {mod.number}
             </span>
+            {section && (
+              <span className="rounded-full bg-background-muted px-2 py-0.5 font-medium">
+                {section.title}
+              </span>
+            )}
             <span>
               Lesson {index + 1} of {mod.lessons.length}
             </span>
@@ -144,30 +149,39 @@ export default async function LessonPage({ params }: Props) {
         </div>
 
         <aside className="lg:sticky lg:top-20 lg:self-start">
-          <div className="rounded-2xl border border-border bg-background-elevated p-4 shadow-[var(--shadow)]">
+          <div className="max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-border bg-background-elevated p-4 shadow-[var(--shadow)]">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground-muted">
               In this module
             </p>
-            <ol className="space-y-1">
-              {mod.lessons.map((l, i) => {
-                const active = l.slug === lesson.slug;
-                return (
-                  <li key={l.id}>
-                    <Link
-                      href={`/course/${mod.slug}/${l.slug}`}
-                      className={`flex items-start gap-2 rounded-lg px-2 py-2 text-sm transition ${
-                        active
-                          ? "bg-accent-soft font-medium text-accent"
-                          : "text-foreground-muted hover:bg-background-muted hover:text-foreground"
-                      }`}
-                    >
-                      <span className="mt-0.5 font-mono text-[11px] opacity-70">{i + 1}</span>
-                      <span>{l.title}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
+            <div className="space-y-4">
+              {mod.sections.map((sec, sIdx) => (
+                <div key={sec.id}>
+                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
+                    {mod.number}.{sIdx + 1} {sec.title}
+                  </p>
+                  <ol className="space-y-0.5">
+                    {sec.lessons.map((l, i) => {
+                      const active = l.slug === lesson.slug;
+                      return (
+                        <li key={l.id}>
+                          <Link
+                            href={`/course/${mod.slug}/${l.slug}`}
+                            className={`flex items-start gap-2 rounded-lg px-2 py-1.5 text-sm transition ${
+                              active
+                                ? "bg-accent-soft font-medium text-accent"
+                                : "text-foreground-muted hover:bg-background-muted hover:text-foreground"
+                            }`}
+                          >
+                            <span className="mt-0.5 font-mono text-[11px] opacity-70">{i + 1}</span>
+                            <span>{l.title}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              ))}
+            </div>
           </div>
         </aside>
       </div>
