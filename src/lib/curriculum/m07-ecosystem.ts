@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m07 = defineModule({
   id: "m07",
   slug: "ecosystem",
-  number: 7,
+  number: 8,
   title: "Rust Ecosystem for Quants",
   description: "Cargo modules, key crates map, data shapes, and testing discipline — what to use offline vs playground.",
   level: "Advanced",

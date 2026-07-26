@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m09 = defineModule({
   id: "m09",
   slug: "derivatives",
-  number: 9,
+  number: 10,
   title: "Derivatives Pricing in Rust",
   description: "Normal CDF, Black-Scholes, Greeks, and binomial trees — step-by-step with checks.",
   level: "Quant",

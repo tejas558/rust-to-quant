@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m12 = defineModule({
   id: "m12",
   slug: "pro-systems",
-  number: 12,
+  number: 13,
   title: "Pro Systems & Capstone",
   description: "Order books, pricing-engine patterns, architecture notes, and a final checklist to go pro.",
   level: "Quant",

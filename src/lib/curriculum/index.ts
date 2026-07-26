@@ -2,6 +2,7 @@ import type { Lesson, Module, Section } from "./types";
 import { m01 } from "./m01-foundations";
 import { m02 } from "./m02-ownership";
 import { m03 } from "./m03-structs-enums";
+import { m04ds } from "./m04-data-structures";
 import { m04 } from "./m04-collections";
 import { m05 } from "./m05-errors-traits";
 import { m06 } from "./m06-concurrency";
@@ -15,11 +16,13 @@ import { m12 } from "./m12-pro-systems";
 export type { Lesson, Module, Section } from "./types";
 export { defineModule, L } from "./types";
 
+/** Ordered path: foundations → ownership → types → **interview DS** → collections → … → quant. */
 export const curriculum: Module[] = [
   m01,
   m02,
   m03,
-  m04,
+  m04ds, // Module 4: Data Structures for Interviews
+  m04, // Module 5: Collections & STL (iterators, quant-style pipelines)
   m05,
   m06,
   m07,

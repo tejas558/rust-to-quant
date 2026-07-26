@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m11 = defineModule({
   id: "m11",
   slug: "portfolio-risk",
-  number: 11,
+  number: 12,
   title: "Portfolio Construction & Risk",
   description: "Marks, PnL, historical VaR/ES, and two-asset mean-variance — practical risk toolkit in Rust.",
   level: "Quant",

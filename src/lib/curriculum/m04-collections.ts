@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m04 = defineModule({
   id: "m04",
   slug: "collections-stl",
-  number: 4,
+  number: 5,
   title: "Collections & the Standard Library",
   description: "Vec, HashMap, BTreeMap, iterators, and std tools — daily drivers for series, portfolios, and books.",
   level: "Intermediate",

@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m06 = defineModule({
   id: "m06",
   slug: "concurrency",
-  number: 6,
+  number: 7,
   title: "Concurrency & Performance",
   description: "Threads, channels, Mutex/Arc, and a performance mindset for parallel Monte Carlo-style work.",
   level: "Advanced",

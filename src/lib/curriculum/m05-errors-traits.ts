@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m05 = defineModule({
   id: "m05",
   slug: "errors-traits",
-  number: 5,
+  number: 6,
   title: "Error Handling, Traits & Generics",
   description: "Production-minded errors, traits, generics, and lifetime intuition for quant APIs.",
   level: "Intermediate",

@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m10 = defineModule({
   id: "m10",
   slug: "monte-carlo",
-  number: 10,
+  number: 11,
   title: "Monte Carlo Methods",
   description: "GBM paths, European MC pricing, standard errors, antithetics — hand-held from first path to confidence intervals.",
   level: "Quant",

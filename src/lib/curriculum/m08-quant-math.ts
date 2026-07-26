@@ -3,7 +3,7 @@ import { defineModule, L } from "./types";
 export const m08 = defineModule({
   id: "m08",
   slug: "quant-math",
-  number: 8,
+  number: 9,
   title: "Quant Math Foundations",
   description: "Returns, volatility, covariance, correlation, RNG, and normals — pure Rust building blocks for pricing and risk.",
   level: "Quant",

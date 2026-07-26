@@ -81,7 +81,7 @@ export default function HomePage() {
             {
               icon: BookOpen,
               title: "Beginner to pro path",
-              body: "Ownership, STL collections, traits, concurrency — then vol, BS, binomial trees, MC, and risk.",
+              body: "Ownership, interview DS (maps, sets, heaps, stdin), traits, concurrency — then BS, MC, and risk.",
             },
             {
               icon: Layers,
@@ -125,7 +125,7 @@ export default function HomePage() {
             <div>
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Curriculum</h2>
               <p className="mt-2 text-foreground-muted">
-                Twelve modules with guided submodules — from foundations to pro systems.
+                Thirteen modules with guided submodules — foundations, interview data structures, then quant systems.
               </p>
             </div>
             <Link href="/course" className="text-sm font-semibold text-accent hover:text-accent-hover">
