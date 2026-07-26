@@ -37,12 +37,39 @@ function inlineFormat(text: string): string {
   return s;
 }
 
+function renderCodeBlock(lang: string, code: string): string {
+  const body = escapeHtml(code);
+  const isOutput = lang === "output" || lang === "console" || lang === "stdout";
+
+  if (isOutput) {
+    return [
+      '<div class="lesson-output">',
+      '<div class="lesson-output-label">Output</div>',
+      `<pre class="lesson-output-pre"><code>${body}</code></pre>`,
+      "</div>",
+    ].join("");
+  }
+
+  const langClass = lang ? ` language-${escapeHtml(lang)}` : "";
+  const label =
+    lang && lang !== "text"
+      ? `<div class="lesson-code-label">${escapeHtml(lang)}</div>`
+      : "";
+  return [
+    '<div class="lesson-code">',
+    label,
+    `<pre><code class="${langClass.trim()}">${body}</code></pre>`,
+    "</div>",
+  ].join("");
+}
+
 function renderLessonMarkdown(md: string): string {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const out: string[] = [];
   let i = 0;
   let inCode = false;
   let codeBuf: string[] = [];
+  let codeLang = "";
   let inUl = false;
   let inOl = false;
   let inTable = false;
@@ -100,9 +127,11 @@ function renderLessonMarkdown(md: string): string {
       if (!inCode) {
         inCode = true;
         codeBuf = [];
+        codeLang = line.trim().slice(3).trim().toLowerCase();
       } else {
-        out.push(`<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`);
+        out.push(renderCodeBlock(codeLang, codeBuf.join("\n")));
         inCode = false;
+        codeLang = "";
       }
       i++;
       continue;
@@ -215,7 +244,7 @@ function renderLessonMarkdown(md: string): string {
   closeLists();
   flushTable();
   if (inBlockquote) out.push("</blockquote>");
-  if (inCode) out.push(`<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`);
+  if (inCode) out.push(renderCodeBlock(codeLang, codeBuf.join("\n")));
 
   return out.join("\n");
 }

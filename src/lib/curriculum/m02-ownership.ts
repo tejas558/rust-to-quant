@@ -86,9 +86,16 @@ Create owned tickers and print lengths.`,
           content: `## Moves invalidate the old name
 
 \`\`\`rust
-let s1 = String::from("AAPL");
-let s2 = s1; // s1 moved into s2
-// println!("{s1}"); // error
+fn main() {
+    let s1 = String::from("AAPL");
+    let s2 = s1; // s1 moved into s2
+    // println!("{s1}"); // error: borrow of moved value
+    println!("s2={s2}");
+}
+\`\`\`
+
+\`\`\`output
+s2=AAPL
 \`\`\`
 
 ## Copy types skip moves
@@ -103,10 +110,19 @@ let y = x; // both valid
 ## Functions take ownership
 
 \`\`\`rust
-fn eat(s: String) { println!("{s}"); }
-let t = String::from("X");
-eat(t);
-// t is gone
+fn eat(s: String) {
+    println!("{s}");
+}
+
+fn main() {
+    let t = String::from("X");
+    eat(t);
+    // t is gone — cannot use t here
+}
+\`\`\`
+
+\`\`\`output
+X
 \`\`\`
 
 ### How quants usually fix this
@@ -184,10 +200,18 @@ When a value goes out of scope, Rust runs its destructor. For \`String\`, that f
 ### Example
 
 \`\`\`rust
-{
-    let s = String::from("temp");
-    println!("{s}");
-} // s dropped here
+fn main() {
+    {
+        let s = String::from("temp");
+        println!("{s}");
+    } // s dropped here
+    println!("after scope");
+}
+\`\`\`
+
+\`\`\`output
+temp
+after scope
 \`\`\`
 
 ### Exercise
@@ -263,16 +287,33 @@ For non-Copy types:
 fn print_ticker(t: &String) {
     println!("{t}");
 }
-// better: fn print_ticker(t: &str)
+// better API: fn print_ticker(t: &str)
+
+fn main() {
+    let ticker = String::from("AAPL");
+    print_ticker(&ticker);
+    println!("still own: {ticker}");
+}
+\`\`\`
+
+\`\`\`output
+AAPL
+still own: AAPL
 \`\`\`
 
 ## Many readers OK
 
 \`\`\`rust
-let s = String::from("IBM");
-let r1 = &s;
-let r2 = &s;
-println!("{r1} {r2}");
+fn main() {
+    let s = String::from("IBM");
+    let r1 = &s;
+    let r2 = &s;
+    println!("{r1} {r2}");
+}
+\`\`\`
+
+\`\`\`output
+IBM IBM
 \`\`\`
 
 ### Exercise
@@ -409,10 +450,16 @@ fn main() {
 **Fix:** finish read borrows before mut borrow; shrink scopes.
 
 \`\`\`rust
-let mut v = vec![1, 2, 3];
-let first = v[0]; // copy out i32
-v.push(4); // ok — no live ref
-println!("{first}");
+fn main() {
+    let mut v = vec![1, 2, 3];
+    let first = v[0]; // copy out i32
+    v.push(4); // ok — no live ref
+    println!("first={first} v={v:?}");
+}
+\`\`\`
+
+\`\`\`output
+first=1 v=[1, 2, 3, 4]
 \`\`\`
 
 ### 3) Returns reference to local
@@ -487,9 +534,19 @@ let root = &s[0..4]; // "AAPL" — careful: must be byte boundaries
 Prefer safe APIs:
 
 \`\`\`rust
-let sym = "MSFT";
-assert!(sym.starts_with("MS"));
-for part in "A,B,C".split(',') { println!("{part}"); }
+fn main() {
+    let sym = "MSFT";
+    assert!(sym.starts_with("MS"));
+    for part in "A,B,C".split(',') {
+        println!("{part}");
+    }
+}
+\`\`\`
+
+\`\`\`output
+A
+B
+C
 \`\`\`
 
 ## API rule of thumb
@@ -549,10 +606,23 @@ let window: &[f64] = &prices[1..4];
 ## Iteration without taking ownership
 
 \`\`\`rust
-for p in prices.iter() {
-    println!("{p}");
+fn main() {
+    let prices = [100.0, 101.0, 99.5, 102.0, 103.0];
+    for p in prices.iter() {
+        println!("{p}");
+    }
+    let sum: f64 = prices.iter().sum();
+    println!("sum={sum}");
 }
-let sum: f64 = prices.iter().sum();
+\`\`\`
+
+\`\`\`output
+100
+101
+99.5
+102
+103
+sum=505.5
 \`\`\`
 
 ### Exercise

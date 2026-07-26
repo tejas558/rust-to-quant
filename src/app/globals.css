@@ -174,6 +174,58 @@ body {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   color: var(--foreground);
 }
+
+/* Code + expected-output boxes in lessons */
+.prose-lesson .lesson-code {
+  margin-bottom: 0.35rem;
+}
+.prose-lesson .lesson-code + .lesson-output {
+  margin-top: -0.15rem;
+}
+.prose-lesson .lesson-code-label {
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--foreground-muted);
+  margin-bottom: 0.35rem;
+  padding-left: 0.15rem;
+}
+.prose-lesson .lesson-code pre {
+  margin-bottom: 0.85rem;
+}
+.prose-lesson .lesson-output {
+  margin: 0 0 1.35rem 0;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--success);
+  border-radius: 10px;
+  background: var(--success-soft);
+  overflow: hidden;
+}
+.prose-lesson .lesson-output-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--success);
+  padding: 0.45rem 0.9rem 0.2rem;
+}
+.prose-lesson .lesson-output-pre {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.35rem 0.95rem 0.85rem;
+  color: var(--foreground);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.prose-lesson .lesson-output-pre code {
+  color: var(--foreground);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 .prose-lesson blockquote {
   border-left: 3px solid var(--accent);
   padding: 0.5rem 1rem;

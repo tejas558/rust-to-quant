@@ -61,6 +61,11 @@ fn main() {
 }
 \`\`\`
 
+\`\`\`output
+Desk: Equity Derivatives
+Status: READY
+\`\`\`
+
 The \`{}\` is a placeholder filled by later arguments — like formatted logging you’ll use for fills and risk.
 
 ### Common beginner mistakes
@@ -105,17 +110,32 @@ Run the starter, then personalize the output.`,
 - \`{:#?}\` — pretty Debug  
 
 \`\`\`rust
-let px = 100.2567;
-println!("price = {}", px);
-println!("price 2dp = {:.2}", px);
-println!("scientific = {:.3e}", 0.000123);
+fn main() {
+    let px = 100.2567;
+    println!("price = {}", px);
+    println!("price 2dp = {:.2}", px);
+    println!("scientific = {:.3e}", 0.000123);
+}
+\`\`\`
+
+\`\`\`output
+price = 100.2567
+price 2dp = 100.26
+scientific = 1.230e-4
 \`\`\`
 
 ## Named and positional args
 
 \`\`\`rust
-println!("{ticker} mid={mid:.4}", ticker = "AAPL", mid = 190.125);
-println!("{0} / {1} / {0}", "bid", "ask"); // positional
+fn main() {
+    println!("{ticker} mid={mid:.4}", ticker = "AAPL", mid = 190.125);
+    println!("{0} / {1} / {0}", "bid", "ask"); // positional
+}
+\`\`\`
+
+\`\`\`output
+AAPL mid=190.1250
+bid / ask / bid
 \`\`\`
 
 ## format! builds a String
@@ -147,6 +167,14 @@ fn main() {
     println!("limit    {:.3}", limit);
     println!("notional {:.2}", qty as f64 * limit);
 }
+\`\`\`
+
+\`\`\`output
+--- ORDER ---
+side     BUY
+qty      250
+limit    412.375
+notional 103093.75
 \`\`\`
 
 ### Exercise
@@ -323,6 +351,10 @@ fn main() {
 }
 \`\`\`
 
+\`\`\`output
+qty=1500 (max 10000)
+\`\`\`
+
 ### Exercise
 
 Track a mutable quantity, clamp it, compute notional.`,
@@ -400,8 +432,14 @@ let grade = 'A'; // Unicode scalar — single quotes
 - Prefer \`checked_add\`, \`saturating_add\` when sizes matter  
 
 \`\`\`rust
-let q: u32 = 10;
-println!("{:?}", q.checked_add(20)); // Some(30)
+fn main() {
+    let q: u32 = 10;
+    println!("{:?}", q.checked_add(20)); // Some(30)
+}
+\`\`\`
+
+\`\`\`output
+Some(30)
 \`\`\`
 
 ### Example: simple interest
@@ -465,9 +503,16 @@ Great for returning multiple values without a full struct yet.
 ## Arrays — homogeneous, fixed length
 
 \`\`\`rust
-let closes: [f64; 5] = [10.0, 10.5, 10.25, 10.75, 11.0];
-println!("first={} last={}", closes[0], closes[4]);
-println!("len={}", closes.len());
+fn main() {
+    let closes: [f64; 5] = [10.0, 10.5, 10.25, 10.75, 11.0];
+    println!("first={} last={}", closes[0], closes[4]);
+    println!("len={}", closes.len());
+}
+\`\`\`
+
+\`\`\`output
+first=10 last=11
+len=5
 \`\`\`
 
 Arrays live on the stack (when small) and have size known at compile time.
@@ -483,10 +528,17 @@ Arrays live on the stack (when small) and have size known at compile time.
 ### Example: OHLC
 
 \`\`\`rust
-let bar: (f64, f64, f64, f64) = (100.0, 102.0, 99.5, 101.0);
-let (o, h, l, c) = bar;
-println!("range = {:.2}", h - l);
-println!("ret   = {:.4}", c / o - 1.0);
+fn main() {
+    let bar: (f64, f64, f64, f64) = (100.0, 102.0, 99.5, 101.0);
+    let (o, h, l, c) = bar;
+    println!("range = {:.2}", h - l);
+    println!("ret   = {:.4}", c / o - 1.0);
+}
+\`\`\`
+
+\`\`\`output
+range = 2.50
+ret   = 0.0100
 \`\`\`
 
 ### Exercise
@@ -691,18 +743,32 @@ fn main() {
           content: `## Three loop styles
 
 \`\`\`rust
-// infinite until break
-loop {
-    break;
-}
+fn main() {
+    // infinite until break
+    loop {
+        break;
+    }
 
-// condition
-while i < n { i += 1; }
+    // condition
+    let mut i = 0;
+    let n = 3;
+    while i < n {
+        i += 1;
+    }
 
-// iterator / range (most common)
-for day in 1..=5 {
-    println!("day {day}");
+    // iterator / range (most common)
+    for day in 1..=5 {
+        println!("day {day}");
+    }
 }
+\`\`\`
+
+\`\`\`output
+day 1
+day 2
+day 3
+day 4
+day 5
 \`\`\`
 
 ## Ranges
