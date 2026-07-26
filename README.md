@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rust→Quant
 
-## Getting Started
+Interactive **Rust course from beginner to professional quantitative finance**.
 
-First, run the development server:
+- Warm **off-white light mode** + soft **dark mode**
+- **12 modules**, 30+ lessons with exercises
+- **In-browser Rust runner** (Monaco + Rust Playground API)
+- Progress saved in `localStorage`
+- Built with **Next.js** (App Router) + Tailwind CSS
+
+## Path
+
+1. Rust foundations & control flow  
+2. Ownership, borrowing, slices  
+3. Structs, enums, Option/Result  
+4. Collections & std / iterators  
+5. Errors, traits, generics, lifetimes  
+6. Concurrency & performance  
+7. Ecosystem (Cargo, crates, testing mindset)  
+8. Quant math (returns, vol, corr, RNG)  
+9. Derivatives (BS, Greeks, binomial)  
+10. Monte Carlo  
+11. Portfolio & risk (PnL, VaR, mean-variance)  
+12. Order book + pricing-engine capstone  
+
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Push to GitHub and import the repo in [Vercel](https://vercel.com).  
+The `/api/run` route proxies to `https://play.rust-lang.org/execute` (stable, edition 2021, std only).
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Online runner supports **stdlib only** — no crates.io packages. Lessons teach library *patterns*; use a local Cargo project for `serde`, `rayon`, `ndarray`, `polars`, etc.
+- Code execution depends on the public Rust Playground service availability and rate limits.
