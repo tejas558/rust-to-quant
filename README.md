@@ -1,5 +1,7 @@
 # Rust→Quant
 
+**Live site:** [https://rust-course-lovat.vercel.app](https://rust-course-lovat.vercel.app)
+
 Interactive **Rust course from beginner to professional quantitative finance**.
 
 - Warm **off-white light mode** + soft **dark mode**
